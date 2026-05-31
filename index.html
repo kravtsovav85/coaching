@@ -1,0 +1,1655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психодинамический практикум — Психология и коучинг как устойчивый бизнес</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --primary: #2C3E50;
+            --accent: #C9A96E;
+            --accent-light: #E8D5B0;
+            --accent-dark: #A8884D;
+            --bg-light: #F9F6F1;
+            --bg-white: #FFFFFF;
+            --text-dark: #1A1A2E;
+            --text-muted: #5A5A6E;
+            --text-light: #8A8A9E;
+            --border: #E8E4DE;
+            --gradient-hero: linear-gradient(135deg, #2C3E50 0%, #3D566E 50%, #4A6274 100%);
+            --gradient-accent: linear-gradient(135deg, #C9A96E 0%, #E8D5B0 100%);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+            --shadow-md: 0 4px 20px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+            --shadow-accent: 0 4px 20px rgba(201,169,110,0.3);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --radius-lg: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: var(--text-dark);
+            background: var(--bg-light);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', Georgia, serif;
+            line-height: 1.3;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: var(--gradient-hero);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(201,169,110,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(201,169,110,0.2);
+            border: 1px solid rgba(201,169,110,0.4);
+            color: var(--accent-light);
+            padding: 8px 24px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            color: #FFFFFF;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            color: var(--accent-light);
+            font-style: italic;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .hero-alternative {
+            font-size: 0.95rem;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 48px;
+            font-style: italic;
+        }
+
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .hero-meta-item {
+            text-align: center;
+        }
+
+        .hero-meta-item .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 6px;
+        }
+
+        .hero-meta-item .value {
+            font-size: 1.05rem;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .hero-leaders {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .leader-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.12);
+            padding: 20px 32px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .leader-card .name {
+            color: #FFFFFF;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+        }
+
+        .leader-card .role {
+            color: var(--accent-light);
+            font-size: 0.82rem;
+            margin-top: 4px;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 2px;
+            background: var(--accent);
+            margin: 0 auto 40px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-accent);
+            color: var(--text-dark);
+            padding: 18px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-accent);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(201,169,110,0.4);
+        }
+
+        .btn-primary .arrow {
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-primary:hover .arrow {
+            transform: translateX(4px);
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        section {
+            padding: 100px 0;
+        }
+
+        .section-label {
+            display: inline-block;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-dark);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 60px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* ===== WHO IS IT FOR ===== */
+        .audience {
+            background: var(--bg-white);
+        }
+
+        .audience-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .audience-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .audience-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--gradient-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .audience-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .audience-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .audience-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .audience-card h4 {
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .audience-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== PROGRAM ===== */
+        .program {
+            background: var(--bg-light);
+        }
+
+        .program-intro {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px 40px;
+            margin-bottom: 48px;
+            text-align: center;
+        }
+
+        .program-intro p {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        .program-intro strong {
+            color: var(--text-dark);
+        }
+
+        .accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .accordion-item {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            box-shadow: var(--shadow-sm);
+        }
+
+        .accordion-item.active {
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-light);
+        }
+
+        .accordion-header {
+            padding: 24px 32px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            user-select: none;
+            transition: background 0.2s ease;
+        }
+
+        .accordion-header:hover {
+            background: rgba(201,169,110,0.04);
+        }
+
+        .accordion-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .module-number {
+            background: var(--gradient-accent);
+            color: var(--text-dark);
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .accordion-header h3 {
+            font-size: 1.1rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .accordion-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .accordion-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-muted);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.active .accordion-icon {
+            background: var(--accent);
+        }
+
+        .accordion-item.active .accordion-icon svg {
+            stroke: #fff;
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .accordion-body-inner {
+            padding: 0 32px 28px 32px;
+        }
+
+        .meeting {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .meeting:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .meeting-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .meeting-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tag-marketing {
+            background: rgba(44,62,80,0.08);
+            color: var(--primary);
+        }
+
+        .tag-psychodynamics {
+            background: rgba(201,169,110,0.15);
+            color: var(--accent-dark);
+        }
+
+        .meeting-content {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* ===== RESULTS ===== */
+        .results {
+            background: var(--primary);
+            color: #FFFFFF;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .results::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201,169,110,0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .results .section-label {
+            color: var(--accent-light);
+        }
+
+        .results .section-title {
+            color: #FFFFFF;
+        }
+
+        .results .section-subtitle {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .result-card {
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius);
+            padding: 32px 28px;
+            transition: all 0.3s ease;
+        }
+
+        .result-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-4px);
+        }
+
+        .result-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+        }
+
+        .result-card h4 {
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            color: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .result-card p {
+            font-size: 0.92rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.6;
+        }
+
+        .results-highlight {
+            background: rgba(201,169,110,0.15);
+            border: 1px solid rgba(201,169,110,0.3);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            margin-top: 48px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .results-highlight p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: #FFFFFF;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        /* ===== FORMAT / HOW IT WORKS ===== */
+        .format {
+            background: var(--bg-white);
+        }
+
+        .format-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .format-step {
+            text-align: center;
+            padding: 32px 24px;
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--gradient-accent);
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0 auto 20px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .format-step h4 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .format-step p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .format-cta {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .format-cta h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            color: var(--text-dark);
+        }
+
+        .format-cta p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--accent-dark);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: 2px solid var(--accent);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #FFFFFF;
+        }
+
+        /* ===== PRICING ===== */
+        .pricing {
+            background: var(--bg-light);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        .pricing-card {
+            background: var(--bg-white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--accent);
+            box-shadow: var(--shadow-accent);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gradient-accent);
+            color: var(--text-dark);
+            padding: 6px 24px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .pricing-card .price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 20px 0 8px;
+        }
+
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .pricing-card .price-old {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-bottom: 20px;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin: 24px 0;
+            padding: 0;
+        }
+
+        .pricing-features li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--accent-dark);
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+
+        .pricing-card .btn-primary {
+            width: 100%;
+            justify-content: center;
+            padding: 14px 24px;
+            font-size: 0.95rem;
+        }
+
+        .pricing-card:not(.featured) .btn-primary {
+            background: var(--bg-light);
+            color: var(--text-dark);
+            box-shadow: none;
+        }
+
+        .pricing-card:not(.featured) .btn-primary:hover {
+            background: var(--primary);
+            color: #FFFFFF;
+        }
+
+        /* ===== POSTS SECTION ===== */
+        .posts {
+            background: var(--bg-white);
+        }
+
+        .posts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .post-card {
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 32px;
+            transition: all 0.3s ease;
+        }
+
+        .post-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .post-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+        }
+
+        .post-card p {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .post-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 12px;
+        }
+
+        .post-card ul li {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            padding: 4px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .post-card ul li::before {
+            content: '•';
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .post-label {
+            display: inline-block;
+            background: var(--accent-light);
+            color: var(--accent-dark);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--text-dark);
+            color: rgba(255,255,255,0.6);
+            padding: 60px 0 40px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 32px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand h3 {
+            color: #FFFFFF;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            max-width: 400px;
+        }
+
+        .footer-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 12px;
+        }
+
+        .footer-actions .btn-primary {
+            font-size: 0.95rem;
+            padding: 14px 32px;
+        }
+
+        .btn-telegram {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .btn-telegram:hover {
+            color: var(--accent-light);
+        }
+
+        .footer-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.1);
+            margin-bottom: 24px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.82rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            section {
+                padding: 60px 0;
+            }
+
+            .hero {
+                padding: 60px 0;
+                min-height: auto;
+            }
+
+            .hero-meta {
+                gap: 24px;
+            }
+
+            .hero-leaders {
+                flex-direction: column;
+                align-items: center;
+                gap: 16px;
+            }
+
+            .accordion-header {
+                padding: 18px 20px;
+            }
+
+            .accordion-body-inner {
+                padding: 0 20px 24px;
+            }
+
+            .module-number {
+                width: 36px;
+                height: 36px;
+                font-size: 0.8rem;
+                border-radius: 10px;
+            }
+
+            .program-intro {
+                padding: 24px;
+            }
+
+            .results-highlight {
+                padding: 28px 24px;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+                margin: 0 auto;
+            }
+
+            .posts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .footer-actions {
+                align-items: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+
+            .audience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .format-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">Онлайн-практикум • Июнь 2026</div>
+
+                <h1>Психодинамический практикум</h1>
+                <p class="hero-subtitle">Психология и коучинг как устойчивый бизнес.<br>
+                Интеграция прошлого опыта, профессиональная идентичность и этичные продажи.</p>
+
+                <p class="hero-alternative">также: «Психология (коучинг) как бизнес. Переход в новую профессию»</p>
+
+                <div class="hero-leaders">
+                    <div class="leader-card">
+                        <div class="name">Алексей Кравцов</div>
+                        <div class="role">Ведущий, психодинамический бизнес-консультант</div>
+                    </div>
+                    <div class="leader-card">
+                        <div class="name">Анна Веселова</div>
+                        <div class="role">Ведущая, психодинамический бизнес-консультант</div>
+                    </div>
+                </div>
+
+                <div class="hero-divider"></div>
+
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <div class="label">Формат</div>
+                        <div class="value">Онлайн</div>
+                    </div>
+                    <div class="hero-meta-item">
+                        <div class="label">Длительность</div>
+                        <div class="value">12 недель</div>
+                    </div>
+                    <div class="hero-meta-item">
+                        <div class="label">Встречи</div>
+                        <div class="value">3 часа / раз в неделю</div>
+                    </div>
+                </div>
+
+                <a href="#pricing" class="btn-primary">
+                    Записаться на бесплатную диагностику
+                    <span class="arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== AUDIENCE ===== -->
+    <section class="audience" id="audience">
+        <div class="container">
+            <div class="text-center">
+                <div class="section-label">Для кого</div>
+                <h2 class="section-title">Кому точно подойдёт практикум</h2>
+                <p class="section-subtitle">Мы создали этот формат для специалистов помогающих профессий, которые хотят соединить этику и бизнес</p>
+            </div>
+
+            <div class="audience-grid">
+                <div class="audience-card fade-in">
+                    <div class="audience-icon">🔍</div>
+                    <h4>Ищущим свой путь</h4>
+                    <p>Психологам и коучам, которые хотят работать этично, раскрывать подлинную идентичность и не прятаться за маской «типичного эксперта».</p>
+                </div>
+
+                <div class="audience-card fade-in">
+                    <div class="audience-icon">🌱</div>
+                    <h4>Начинающим специалистам</h4>
+                    <p>Тем, кому нужен сильный старт, бережная среда и чёткий пошаговый план выхода к первым клиентам без надрыва.</p>
+                </div>
+
+                <div class="audience-card fade-in">
+                    <div class="audience-icon">🔄</div>
+                    <h4>Не видящим результатов</h4>
+                    <p>Вы уже пробуете продвигать себя, но устали от хаотичных действий, отсутствия отклика и начинающегося выгорания.</p>
+                </div>
+
+                <div class="audience-card fade-in">
+                    <div class="audience-icon">🤝</div>
+                    <h4>Экспертам-одиночкам</h4>
+                    <p>Тем, кто пока работает без команды, но нуждается в сильном окружении, безопасном пространстве и профессиональной поддержке.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROGRAM ===== -->
+    <section class="program" id="program">
+        <div class="container">
+            <div class="text-center">
+                <div class="section-label">Программа</div>
+                <h2 class="section-title">4 модуля глубинной трансформации</h2>
+                <p class="section-subtitle">12 недель, за которые мы полностью пересоберём вашу практику и проведём вас через 4 ключевых этапа</p>
+            </div>
+
+            <div class="program-intro fade-in">
+                <p><strong>Формат работы:</strong> Онлайн • 12 встреч по 3 часа раз в неделю • Запуск — начало/середина июня 2026 • Групповая глубинная работа + конкретные маркетинговые инструменты</p>
+            </div>
+
+            <div class="accordion">
+                <!-- MODULE 1 -->
+                <div class="accordion-item active">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-header-left">
+                            <div class="module-number">01</div>
+                            <h3>Фундамент и Идентичность</h3>
+                        </div>
+                        <div class="accordion-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="accordion-body" style="max-height: 800px;">
+                        <div class="accordion-body-inner">
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 1: Постановка целей и исследование скрытых мотивов</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    SMART-цели, декомпозиция финансового и профессионального плана на год/месяц/неделю. Разделение истинных желаний и навязанных социальных интроектов. Исследование страха успеха и бессознательных выгод «оставаться маленьким и незаметным».
+                                </div>
+                            </div>
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 2: Позиционирование и синдром самозванца</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Поиск своей суперсилы, формулирование профессионального позиционирования и отстройка от коллег. Кризис профессиональной идентичности («кто я такой, чтобы об этом говорить?»). Работа с внутренним критиком и легализация своего текущего опыта.
+                                </div>
+                            </div>
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 3: Целевая аудитория и зеркальные проекции</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Сегментация ЦА, анализ болей, потребностей и желаний клиентов. CustDev (глубинные интервью). Анализ бессознательного выбора клиентов. Проективная идентификация: как идеальный клиент отражает наши собственные травмы и точки роста.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 2 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-header-left">
+                            <div class="module-number">02</div>
+                            <h3>Продукт, Деньги и Ценность</h3>
+                        </div>
+                        <div class="accordion-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-inner">
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 4: Продуктовая линейка и границы форматов</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Путь клиента (от знакомства до постоянной работы). Создание лид-магнитов, разовых консультаций и долгосрочного сопровождения. Страх долгосрочных обязательств или страх отпустить клиента. Как продуктовая линейка отражает личные границы.
+                                </div>
+                            </div>
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 5: Психология ценообразования и финансовая ёмкость</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Анализ рынка, расчёт стоимости своего часа. Переход от разовых оплат к пакетам услуг. Стыд брать деньги за «помощь». Связь самооценки и стоимости услуг. Проработка установок бедности и убеждения «я должен спасать бесплатно».
+                                </div>
+                            </div>
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 6: Этичные продажи без спасательства</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Упаковка УТП. Сценарии продающих сессий без давления. Треугольник Карпмана в продажах. Как перестать быть Спасателем ещё до начала терапии. Переход к позиции «Взрослый–Взрослый» в момент обсуждения оплаты.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 3 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-header-left">
+                            <div class="module-number">03</div>
+                            <h3>Проявленность и Коммуникация</h3>
+                        </div>
+                        <div class="accordion-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-inner">
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 7: Площадки, визуал и страх видимости</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Выбор каналов продвижения (TenChat, Авито, Instagram, Telegram, YouTube, B17 и др.). Основы визуальной упаковки. Работа с «Тенью» в публичном поле. Страх осуждения коллег и родственников. Легализация права занимать место в пространстве.
+                                </div>
+                            </div>
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 8: Контентная стратегия и границы самораскрытия</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Матрица контента: баланс продающего, экспертного и личного. Сторителлинг для помогающих практиков. Где граница между искренностью и душевным стриптизом? Работа со страхом уязвимости. Как транслировать личное, оставаясь в профессиональной позиции.
+                                </div>
+                            </div>
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 9: Мероприятия, конкуренция и авторитет</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Продвижение через офлайн/онлайн события, нетворкинг, коллаборации, прямые эфиры. Написание статей. Проекция авторитета. Работа с завистью к коллегам и трансформация конкуренции в партнёрство. Страх публичных выступлений.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MODULE 4 -->
+                <div class="accordion-item">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <div class="accordion-header-left">
+                            <div class="module-number">04</div>
+                            <h3>Устойчивость, Масштаб и Запуск</h3>
+                        </div>
+                        <div class="accordion-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="accordion-body">
+                        <div class="accordion-body-inner">
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 10: Устойчивость к критике и контейнирование</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Управление репутацией. Что делать с негативными отзывами и «молчащим» блогом. Как справляться с хейтом и обесцениванием. Разделение личности и интернет-образа. Навык самоподдержки и контейнирования эмоций при запусках.
+                                </div>
+                            </div>
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 11: Делегирование, границы и профилактика выгорания</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Тайм-менеджмент при создании контента. Найм ассистента, таргетолога, дизайнера. Фантазия о всемогуществе («никто не сделает лучше меня») и проблемы с доверием. Вторичные выгоды выгорания. Право на отдых и жизнь вне профессии.
+                                </div>
+                            </div>
+                            <div class="meeting">
+                                <div class="meeting-title">Встреча 12: Выпускной — Защита стратегий и интеграция опыта</div>
+                                <div class="meeting-tags">
+                                    <span class="tag tag-marketing">Маркетинг</span>
+                                    <span class="tag tag-psychodynamics">Психодинамика</span>
+                                </div>
+                                <div class="meeting-content">
+                                    Каждый участник презентует свою готовую связку: позиционирование, продукт, цены и пошаговый план на 3 месяца и год. Групповая развивающая обратная связь. Проработка финального сопротивления. Завершение группового процесса — проживание сепарации.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RESULTS ===== -->
+    <section class="results" id="results">
+        <div class="container">
+            <div class="text-center">
+                <div class="section-label">Результаты</div>
+                <h2 class="section-title">Что вы получите в итоге</h2>
+                <p class="section-subtitle">Не просто знания — а готовую, работающую систему для вашей практики</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card fade-in">
+                    <div class="result-icon">🎯</div>
+                    <h4>Позиционирование</h4>
+                    <p>Чёткое понимание вашей суперсилы, уникального торгового предложения и отстройки от конкурентов.</p>
+                </div>
+
+                <div class="result-card fade-in">
+                    <div class="result-icon">📦</div>
+                    <h4>Продуктовая линейка</h4>
+                    <p>Готовая сетка продуктов: от лид-магнитов до долгосрочного сопровождения с аргументированным прайсом.</p>
+                </div>
+
+                <div class="result-card fade-in">
+                    <div class="result-icon">💰</div>
+                    <h4>Уверенность в продажах</h4>
+                    <p>Скрипты этичных продаж, сценарии диагностических сессий и взрослая позиция при обсуждении денег.</p>
+                </div>
+
+                <div class="result-card fade-in">
+                    <div class="result-icon">📋</div>
+                    <h4>План на год</h4>
+                    <p>Пошаговый финансовый и профессиональный план на 3 месяца и год вперёд с декомпозицией по неделям.</p>
+                </div>
+
+                <div class="result-card fade-in">
+                    <div class="result-icon">🛡️</div>
+                    <h4>Психологическая устойчивость</h4>
+                    <p>Проработка синдрома самозванца, страха проявленности, сопротивления к продажам и страха успеха.</p>
+                </div>
+
+                <div class="result-card fade-in">
+                    <div class="result-icon">📓</div>
+                    <h4>Рабочая тетрадь</h4>
+                    <p>Чёткие алгоритмы анализа ЦА, позиционирования и создания продукта, которые останутся с вами навсегда.</p>
+                </div>
+            </div>
+
+            <div class="results-highlight fade-in">
+                <p>Вы выйдете с практикума с готовой, работающей связкой: понятное позиционирование, чёткая линейка продуктов, аргументированный прайс и пошаговый план действий на год вперёд. А главное — с глубокой верой в свою профессиональную ценность.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FORMAT / HOW TO JOIN ===== -->
+    <section class="format" id="format">
+        <div class="container">
+            <div class="text-center">
+                <div class="section-label">Как попасть</div>
+                <h2 class="section-title">Особенности формата</h2>
+                <p class="section-subtitle">Для нас критически важно качество групповой динамики, поэтому мы проводим отбор участников</p>
+            </div>
+
+            <div class="format-steps">
+                <div class="format-step fade-in">
+                    <div class="step-number">1</div>
+                    <h4>Заявка</h4>
+                    <p>Напишите нам в Telegram слово «ПРАКТИКУМ» или заполните форму</p>
+                </div>
+
+                <div class="format-step fade-in">
+                    <div class="step-number">2</div>
+                    <h4>Бесплатная диагностика</h4>
+                    <p>20-минутная сессия с ведущими — знакомство, обсуждение запроса и взаимное решение о совместимости</p>
+                </div>
+
+                <div class="format-step fade-in">
+                    <div class="step-number">3</div>
+                    <h4>Отбор</h4>
+                    <p>В группу попадут те, кто настроен на результат, готов действовать и расти</p>
+                </div>
+
+                <div class="format-step fade-in">
+                    <div class="step-number">4</div>
+                    <h4>Старт</h4>
+                    <p>Начало/середина июня 2026 • 12 встреч онлайн • Безопасная и стимулирующая среда</p>
+                </div>
+            </div>
+
+            <div class="format-cta fade-in">
+                <h3>Готовы трансформировать свою практику?</h3>
+                <p>Количество мест строго ограничено форматом глубинной групповой работы. Запишитесь на бесплатную диагностическую сессию.</p>
+                <a href="#pricing" class="btn-outline">
+                    Записаться на диагностику
+                    <span>→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING ===== -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="text-center">
+                <div class="section-label">Тарифы</div>
+                <h2 class="section-title">Инвестиция в свою практику</h2>
+                <p class="section-subtitle">Выберите формат участия, который подходит именно вам</p>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- ТАРИФ 1 -->
+                <div class="pricing-card fade-in">
+                    <h3>Базовый</h3>
+                    <div class="price">55 000 ₽</div>
+                    <ul class="pricing-features">
+                        <li>12 онлайн-встреч по 3 часа</li>
+                        <li>Рабочая тетрадь с алгоритмами</li>
+                        <li>Запись всех встреч</li>
+                        <li>Групповая работа и обратная связь</li>
+                        <li>Доступ в общий чат участников</li>
+                    </ul>
+                    <a href="https://t.me/your_telegram" class="btn-primary" target="_blank">
+                        Выбрать тариф
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+
+                <!-- ТАРИФ 2 — FEATURED -->
+                <div class="pricing-card featured fade-in">
+                    <div class="pricing-badge">🔥 Спецпредложение</div>
+                    <h3>Ранняя птица</h3>
+                    <div class="price-old">55 000 ₽</div>
+                    <div class="price">45 000 ₽</div>
+                    <p style="font-size: 0.82rem; color: var(--text-light); margin-bottom: 8px;">Только первым 3 участникам</p>
+                    <ul class="pricing-features">
+                        <li>Всё из тарифа «Базовый»</li>
+                        <li>Приоритетное место в группе</li>
+                        <li>Скидка 10 000 ₽</li>
+                        <li>Индивидуальная мини-консультация</li>
+                        <li>Бонус: разбор вашей продуктовой линейки</li>
+                    </ul>
+                    <a href="https://t.me/your_telegram" class="btn-primary" target="_blank">
+                        Забрать скидку
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+
+                <!-- ТАРИФ 3 -->
+                <div class="pricing-card fade-in">
+                    <h3>VIP</h3>
+                    <div class="price">85 000 ₽</div>
+                    <ul class="pricing-features">
+                        <li>Всё из тарифа «Базовый»</li>
+                        <li>3 индивидуальные сессии с ведущими</li>
+                        <li>Персональный разбор позиционирования</li>
+                        <li>Приоритетная поддержка в чате</li>
+                        <li>Расширенная рабочая тетрадь + шаблоны</li>
+                        <li>Доступ к следующим потокам со скидкой</li>
+                    </ul>
+                    <a href="https://t.me/your_telegram" class="btn-primary" target="_blank">
+                        Выбрать тариф
+                        <span class="arrow">→</span>
+                    </a>
+                </div>
+            </div>
+
+            <p class="text-center" style="margin-top: 32px; font-size: 0.85rem; color: var(--text-light);">
+                Для оплаты и вопросов напишите нам в <a href="https://t.me/your_telegram" style="color: var(--accent-dark); font-weight: 600;">Telegram</a>. Все кнопки ведут в личные сообщения — мы лично пообщаемся с вами перед стартом.
+            </p>
+        </div>
+    </section>
+
+    <!-- ===== PROMOTIONAL POSTS ===== -->
+    <section class="posts" id="posts">
+        <div class="container">
+            <div class="text-center">
+                <div class="section-label">Продвижение</div>
+                <h2 class="section-title">Посты для социальных сетей</h2>
+                <p class="section-subtitle">Готовые материалы для привлечения участников</p>
+            </div>
+
+            <div class="posts-grid">
+                <!-- POST 1 -->
+                <div class="post-card fade-in">
+                    <div class="post-label">Пост 1</div>
+                    <h4>Почему маркетинговые курсы не работают для психологов</h4>
+                    <p>Классическое маркетинговое обучение часто даёт сбой, потому что работает только на когнитивном уровне, полностью игнорируя бессознательные процессы.</p>
+                    <p>Маркетинг — это не просто набор воронок, скриптов и алгоритмов. Это публичное заявление о себе, коммуникация, контакт с деньгами и оценка со стороны социума.</p>
+                    <p>Если бессознательное считывает «проявленность» или «успех» как угрозу, оно включит мощнейшие защиты — и любые, даже самые гениальные стратегии разобьются о внутренний саботаж.</p>
+                    <p><strong>Решение:</strong> Психодинамический практикум, где мы работаем и с бизнес-инструментами, и с бессознательными барьерами одновременно.</p>
+                </div>
+
+                <!-- POST 2 -->
+                <div class="post-card fade-in">
+                    <div class="post-label">Пост 2</div>
+                    <h4>Как превратить частную практику в стабильный бизнес</h4>
+                    <p>Многие психологи и коучи обладают блестящими знаниями, но «буксуют», когда дело доходит до продвижения и продаж. Возникает страх, синдром самозванца и внутреннее сопротивление.</p>
+                    <p><strong>Что вас ждёт на практикуме:</strong></p>
+                    <ul>
+                        <li>Чёткие SMART-цели и пошаговый план</li>
+                        <li>Позиционирование, УТП, сетка продуктов</li>
+                        <li>Проработка бессознательных барьеров и страхов</li>
+                        <li>Рабочая тетрадь с алгоритмами</li>
+                        <li>Безопасная, но стимулирующая среда</li>
+                    </ul>
+                    <p>Отбор — залог результата. Количество мест строго ограничено.</p>
+                    <p><strong>Напишите «ПРАКТИКУМ» в личные сообщения, чтобы узнать подробности.</strong></p>
+                </div>
+
+                <!-- POST 3 -->
+                <div class="post-card fade-in">
+                    <div class="post-label">Пост 3</div>
+                    <h4>Вы отличный специалист, но…</h4>
+                    <ul>
+                        <li>Стесняетесь называть адекватную цену?</li>
+                        <li>Откладываете продвижение из-за страха критики?</li>
+                        <li>Устали от «успешного успеха» и агрессивных продаж?</li>
+                    </ul>
+                    <p>Хватит выбирать между профессиональными ценностями и высоким доходом.</p>
+                    <p><strong>4 шага к вашей проявленности:</strong></p>
+                    <ul>
+                        <li><strong>Фундамент:</strong> цели, идентичность, укрощение внутреннего критика</li>
+                        <li><strong>Продукт:</strong> линейка, цены, этичные продажи</li>
+                        <li><strong>Проявленность:</strong> площадки, контент, выход из тени</li>
+                        <li><strong>Устойчивость:</strong> критика, масштаб, делегирование</li>
+                    </ul>
+                    <p><em>Проявляйтесь. Вашим клиентам нужен именно ваш голос.</em></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>Психодинамический практикум</h3>
+                    <p>Психология и коучинг как устойчивый бизнес. Интеграция прошлого опыта, профессиональная идентичность и этичные продажи.</p>
+                </div>
+
+                <div class="footer-actions">
+                    <a href="https://t.me/your_telegram" class="btn-primary" target="_blank">
+                        Написать в Telegram
+                        <span class="arrow">→</span>
+                    </a>
+                    <a href="https://t.me/your_telegram" class="btn-telegram" target="_blank">
+                        ✈️ @your_telegram
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Алексей Кравцов & Анна Веселова. Все права защищены.</span>
+                <span>Онлайн-практикум • 12 недель • Июнь 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // Accordion
+        function toggleAccordion(header) {
+            const item = header.parentElement;
+            const body = item.querySelector('.accordion-body');
+            const isActive = item.classList.contains('active');
+
+            // Close all
+            document.querySelectorAll('.accordion-item').forEach(el => {
+                el.classList.remove('active');
+                el.querySelector('.accordion-body').style.maxHeight = '0';
+            });
+
+            // Open clicked if it was closed
+            if (!isActive) {
+                item.classList.add('active');
+                body.style.maxHeight = body.scrollHeight + 'px';
+            }
+        }
+
+        // Fade-in on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Initialize first accordion
+        document.addEventListener('DOMContentLoaded', () => {
+            const firstActive = document.querySelector('.accordion-item.active .accordion-body');
+            if (firstActive) {
+                firstActive.style.maxHeight = firstActive.scrollHeight + 'px';
+            }
+        });
+    </script>
+
+</body>
+</html>
